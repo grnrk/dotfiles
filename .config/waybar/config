@@ -19,10 +19,12 @@
 
     "modules-left": [
         "sway/workspaces",
-        "sway/mode"
+        "sway/mode",
+        "sway/window",
     ],
     "modules-center": [
-        "clock#date"
+        "clock#date",
+        "custom/weather"
     ],
     "modules-right": [
         "network",
@@ -68,7 +70,8 @@
     "clock#date": {
       "interval": 10,
       "format": "  {:%e %b %Y}", // Icon: calendar-alt
-      "tooltip-format": "{:%e %B %Y}"
+      "tooltip-format": "{:%e %B %Y}",
+      "tooltip": false
     },
 
     "cpu": {
@@ -80,15 +83,13 @@
         }
     },
 
-//    "custom/keyboard-layout": {
-//      "exec": "swaymsg -t get_inputs | grep -m1 'xkb_active_layout_name' | cut -d '\"' -f4",
-//      // Interval set only as a fallback, as the value is updated by signal
-//      "interval": 30,
-//      "format": "  {}", // Icon: keyboard
-//      // Signal sent by Sway key binding (~/.config/sway/key-bindings)
-//      "signal": 1, // SIGHUP
-//      "tooltip": false
-//    },
+    "custom/weather": {
+        "format": "{}",
+        "interval": 900,
+        "return-type": "json",
+        // Change this location to any city name supported by Open-Meteo geocoding.
+        "exec": "python3 ~/.config/waybar/modules/weather.py --location 'Lund, Sweden'"
+    },
 
     "memory": {
         "interval": 5,
@@ -105,32 +106,20 @@
         "format-ethernet": "  ETH: {ipaddr}", // Icon: ethernet
         "format-linked": " {ifname}: No IP",
         "format-disconnected": "⚠  Disconnected",
-        "tooltip-format": "{ifname}: {ipaddr}/{cidr}"
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format": " {bandwidthUpBits}  {bandwidthDownBits}\n{ifname}\n{ipaddr}/{cidr}",
+        "tooltip-format-wifi": " {essid} {frequency}MHz\nStrength: {signaldBm}dBm ({signalStrength}%)\nIP: {ipaddr}/{cidr}\n {bandwidthUpBits}  {bandwidthDownBits}",
     },
 
-//    "network#eth": {
-//        "interval": 5,
-//        "format-ethernet": "  {ifname}: {ipaddr}/{cidr}", // Icon: ethernet
-//        "format-linked": " {ifname}: No IP",
-//        "format-disconnected": "⚠  Disconnected",
-//        "tooltip-format": "{ifname}: {ipaddr}"
-//    },
-//
-//    "network#wifi": {
-//        "interval": 5,
-//        "format-wifi": "  {essid} ({signalStrength}%)", // Icon: wifi
-//        "format-disconnected": "⚠  Disconnected",
-//        "tooltip-format": "{ifname}: {ipaddr}"
-//    },
-
     "sway/mode": {
-        "format": "<span style=\"italic\">  {}</span>", // Icon: expand-arrows-alt
+        "format": "<span style=\"italic\"> {}</span>", // Icon: expand-arrows-alt
         "tooltip": false
     },
 
     "sway/window": {
         "format": "{}",
-        "max-length": 120
+        "max-length": 120,
+        "separate-outputs": true
     },
 
     "sway/workspaces": {
@@ -145,7 +134,7 @@
             "5:portal": "", // Icon: terminal
             "urgent": "",
             "focused": "",
-            "default": ""
+            "default": "○"
         }
     },
 

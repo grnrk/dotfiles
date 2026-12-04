@@ -61,12 +61,14 @@
 #clock,
 #cpu,
 #custom-keyboard-layout,
+#custom-weather,
 #memory,
 #mode,
 #network,
 #pulseaudio,
 #temperature,
-#tray {
+#tray,
+#window {
     padding-left: 10px;
     padding-right: 10px;
 }
@@ -104,6 +106,10 @@
     font-weight: bold;
 }
 
+#clock.date {
+    font-weight: normal;
+}
+
 #cpu {
   /* No styles */
 }
@@ -139,6 +145,15 @@
     padding-bottom: 2px;
 }
 
+#window {
+    background-color: rgba(255, 255, 255, 0.10);
+    border-radius: 6px;
+    color: #d6d6d6;
+    margin-left: 10px;
+    padding-bottom: 2px;
+    padding-top: 2px;
+}
+
 #network {
     /* No styles */
 }
@@ -171,13 +186,10 @@
     /* No styles */
 }
 
-#window {
-    font-weight: bold;
-}
-
 #workspaces button {
     /* border-top: 2px solid transparent; */
     /* To compensate for the top border and still have vertical centering */
+    border-radius: 4px;
     padding-bottom: 2px;
     padding-left: 10px;
     padding-right: 10px;
