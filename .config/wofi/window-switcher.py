@@ -23,7 +23,9 @@ def get_windows():
             workspaces = output.get("nodes")
             for ws in workspaces:
                 if ws.get("type") == "workspace":
-                    windows += extract_nodes_iterative(ws)
+                    for node in extract_nodes_iterative(ws):
+                        node["workspace"] = ws.get("name")
+                        windows.append(node)
     return windows
 
 
@@ -54,7 +56,7 @@ def extract_nodes_iterative(workspace):
 def parse_windows(windows):
     parsed_windows = []
     for window in windows:
-        parsed_windows.append(window.get("name"))
+        parsed_windows.append("[{}] {}".format(window.get("workspace"), window.get("name")))
     return parsed_windows
 
 
