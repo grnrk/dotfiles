@@ -21,5 +21,19 @@
             "icon": "terminal-powershell"
         }
     },
-    "terminal.integrated.defaultProfile.linux": "fish"
+    "terminal.integrated.defaultProfile.linux": "fish",
+    "workbench.editorAssociations": {
+        "*.copilotmd": "vscode.markdown.preview.editor",
+        "*.md": "vscode.markdown.preview.editor"
+    },
+    "chat.tools.urls.autoApprove": {
+        "https://raw.githubusercontent.com": {
+            "approveRequest": true,
+            "approveResponse": false
+        },
+        "https://www.freedesktop.org": {
+            "approveRequest": true,
+            "approveResponse": false
+        }
+    }
 }
