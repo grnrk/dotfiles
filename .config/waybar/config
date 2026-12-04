@@ -117,8 +117,10 @@
     },
 
     "sway/window": {
-        "format": "{}",
-        "max-length": 120,
+        "format": "{title} : {app_id}",
+        "min-length": 40,
+        "max-length": 40,
+        "align": 0.0,
         "separate-outputs": true
     },
 

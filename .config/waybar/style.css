@@ -213,5 +213,6 @@
 #workspaces button.urgent {
     border-color: #c9545d;
     color: #c9545d;
+    background-color: rgba(201, 84, 93, 0.30);
 }
 

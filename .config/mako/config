@@ -1,5 +1,17 @@
 default-timeout=10000
-font=Roboto 10
-background-color=#017078EE
-border-color=#6ABFC5AA
-border-radius=2
+font=Cantarell 10
+background-color=#157C78EE
+text-color=#FFFFFFFF
+width=320
+height=140
+outer-margin=12
+margin=6
+padding=12,16
+border-size=0
+border-radius=8
+max-icon-size=32
+progress-color=over #FFFFFF33
+
+[urgency=critical]
+background-color=#80343CEE
+progress-color=over #C9545D80
