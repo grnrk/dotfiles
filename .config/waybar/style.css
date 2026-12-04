@@ -194,6 +194,8 @@
     padding-left: 10px;
     padding-right: 10px;
     color: #888888;
+    background-color: transparent;
+    transition: background-color 200ms ease-in-out, color 200ms ease-in-out;
 }
 
 #workspaces button:hover {

@@ -266,9 +266,11 @@ bindsym $mod+ctrl+p exec grimshot --notify save area ~/Pictures/screenshot_$(dat
 ### COLORS ###
 # class                 border  backgr. text    indicator child_border
 # client.focused backgr. should be the same as waybars #workspaces button.focused background.
-client.focused          #a0a0a0 #157C78AA #ffffff #ffffff   #b5b3ae
-client.focused_inactive #333333 #5f676a55 #ffffff #484e50   #5f676a
-client.unfocused        #333333 #5f676a55 #888888 #292d2e   #222222
+client.focused          #157C78AA #157C78AA #ffffff #157C78AA #b5b3ae
+client.focused_inactive #4a5f5e99 #4a5f5e99 #ffffff #484e50   #5f676a
+client.unfocused        #4a5f5e99 #4a5f5e99 #ffffff #292d2e   #222222
+# Tab/stack title of a container whose child (e.g. a split) has focus
+client.focused_tab_title #157C78AA #157C78AA #ffffff
 client.urgent           #2f343a #900000 #ffffff #900000   #900000
 client.background       #ffffff
 
