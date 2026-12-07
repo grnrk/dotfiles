@@ -69,9 +69,34 @@
 
     "clock#date": {
       "interval": 10,
+      "locale": "sv_SE.utf8",
       "format": "  {:%e %b %Y}", // Icon: calendar-alt
-      "tooltip-format": "{:%e %B %Y}",
-      "tooltip": false
+      "tooltip-format": "<tt>{calendar}</tt>",
+      "tooltip": true,
+      "calendar": {
+      	"mode"             : "month",
+      	"mode-mon-col"     : 2,
+      	"weeks-pos"        : "right",
+      	"on-scroll"        : 1,
+      	"on-click-right"   : "mode",
+      	"format": {
+      		"months":     "<span color='#ffffff'><b>{}</b></span>",
+      		"days":       "<span color='#ffffff'>{}</span>",
+      		"weeks":      "<span color='#8ddbd6'>{:%V}</span>",
+      		"weekdays":   "<span color='#d6d6d6'>{}</span>",
+      		"today":      "<span color='#157c78'><b><u>{}</u></b></span>"
+      	}
+      },
+      "actions": {
+      	"on-click-right": "mode",
+      	"on-scroll-up": "shift_up",
+      	"on-scroll-down": "shift_down"
+      }
+//      "calendar": {
+//        "format": {
+//          "today": "<span color='#99ffdd'><b><u>{}</u></b></span>"
+//        }
+//      }
     },
 
     "cpu": {

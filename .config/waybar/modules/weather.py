@@ -84,13 +84,13 @@ def get_weather(location):
     icon = day_icon if current["is_day"] else night_icon
     temperature = round(float(current["temperature_2m"]))
 
-    #parts = [place.get("name"), place.get("admin1"), place.get("country")]
-    #display_location = ", ".join(
-    #    dict.fromkeys(part for part in parts if part)
-    #)
-    display_location = place.get("name")
+    parts = [place.get("name"), place.get("admin1"), place.get("country")]
+    display_location = ", ".join(
+        dict.fromkeys(part for part in parts if part)
+    )
+    # display_location = place.get("name")
     return {
-        "text": f"{icon}  {display_location}  {temperature}°C",
+        "text": f"{icon} {temperature}°C",
         "tooltip": (
             f"{display_location}\n{condition}\nTemperature: {temperature}°C"
         ),

@@ -24,8 +24,8 @@ input "type:touchpad" {
 set $mod Mod4
 set $exec exec --no-startup-id
 set $terminal alacritty
-# set $wallpaper ~/.config/yadm/wallpaper/active_i3_wallpaper.png
-set $wallpaper ~/.config/yadm/wallpaper/debian-emerald_grey.png
+set $wallpaper ~/.config/yadm/wallpaper/active_i3_wallpaper.png
+# set $wallpaper ~/.config/yadm/wallpaper/debian-emerald_grey.png
 set $locker 'swaylock --daemonize --config ~/.config/swaylock/config'
 
 # Idle locker
