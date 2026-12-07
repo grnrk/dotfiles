@@ -27,11 +27,12 @@
         "custom/weather"
     ],
     "modules-right": [
-        "network",
-        "pulseaudio",
+        "network#ethernet",
+        "network#wifi",
         "cpu",
         "temperature",
         "battery",
+        "pulseaudio",
         "tray",
         "clock#time",
         "custom/power"
@@ -132,19 +133,29 @@
         }
     },
 
-    "network": {
+    "network#ethernet": {
+        "interface": "en*",
         "interval": 5,
-        "format-wifi": "  {essid} ({signalStrength}%)", // Icon: wifi
         "format-ethernet": "  ETH: {ipaddr}", // Icon: ethernet
         "format-linked": " {ifname}: No IP",
-        "format-disconnected": "⚠  Disconnected",
+        "format-disconnected": "⚠  Ethernet disconnected",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format": " {bandwidthUpBits}  {bandwidthDownBits}\n{ifname}\n{ipaddr}/{cidr}",
+    },
+
+    "network#wifi": {
+        "interface": "wl*",
+        "interval": 5,
+        "format-wifi": "  {essid} ({signalStrength}%)", // Icon: wifi
+        "format-linked": " {ifname}: No IP",
+        "format-disconnected": "⚠  Wi-Fi disconnected",
         "format-alt": "{ifname}: {ipaddr}/{cidr}",
         "tooltip-format": " {bandwidthUpBits}  {bandwidthDownBits}\n{ifname}\n{ipaddr}/{cidr}",
         "tooltip-format-wifi": " {essid} {frequency}MHz\nStrength: {signaldBm}dBm ({signalStrength}%)\nIP: {ipaddr}/{cidr}\n {bandwidthUpBits}  {bandwidthDownBits}",
     },
 
     "sway/mode": {
-        "format": "<span style=\"italic\"> {}</span>", // Icon: expand-arrows-alt
+        "format": "<span style=\"italic\"> {}</span>",
         "tooltip": false
     },
 
