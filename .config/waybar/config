@@ -27,12 +27,12 @@
         "custom/weather"
     ],
     "modules-right": [
+        "pulseaudio",
         "network#ethernet",
         "network#wifi",
         "cpu",
         "temperature",
         "battery",
-        "pulseaudio",
         "tray",
         "clock#time",
         "custom/power"
