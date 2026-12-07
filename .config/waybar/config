@@ -33,7 +33,8 @@
         "temperature",
         "battery",
         "tray",
-        "clock#time"
+        "clock#time",
+        "custom/power"
     ],
 
 
@@ -106,6 +107,12 @@
           "warning": 70,
           "critical": 90
         }
+    },
+
+    "custom/power": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "sh ~/.config/waybar/modules/power.sh"
     },
 
     "custom/weather": {

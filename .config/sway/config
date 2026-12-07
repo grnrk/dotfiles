@@ -179,8 +179,8 @@ for_window [class="^teams-for-linux$"] move to workspace $ws1; workspace number 
 
 # reload the configuration file
 bindsym $mod+Shift+r exec swaymsg reload
-# exit sway (logs you out of your wayland session)
-bindsym $mod+Shift+e exec swaynag -t warning -m 'Logout and exit session?' -B 'Yes, exit sway' 'swaymsg exit'
+# Open the power menu
+bindsym $mod+Shift+e exec sh ~/.config/waybar/modules/power.sh
 
 # resize window (you can also use the mouse for that)
 mode "resize" {
